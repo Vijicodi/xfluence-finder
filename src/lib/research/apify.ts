@@ -23,7 +23,7 @@ export function buildActorInput(brief: CampaignBrief): {
       `${brief.goal} ${brief.business}`.slice(0, 180),
     ],
     twitterHandles: seedHandle ? [seedHandle] : [],
-    maxItems: 60,
+    maxItems: 10,
     sort: "Top",
     tweetLanguage: "en",
     includeSearchTerms: true,

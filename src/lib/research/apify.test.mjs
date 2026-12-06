@@ -16,7 +16,7 @@ test("buildActorInput keeps Actor-specific fields behind the adapter", () => {
     seedHandle: "react_teacher",
   });
 
-  assert.equal(input.maxItems, 60);
+  assert.equal(input.maxItems, 10);
   assert.deepEqual(input.twitterHandles, ["react_teacher"]);
   assert.equal(input.sort, "Top");
   assert.equal(input.tweetLanguage, "en");
