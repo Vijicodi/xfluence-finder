@@ -1,4 +1,5 @@
 export type SourceMode = "apify-live" | "fallback";
+export type ResearchMode = "demo" | "live";
 
 export type CampaignBrief = {
   business: string;
@@ -16,6 +17,12 @@ export type InfluencerResult = {
   followers?: number;
   engagementRate?: number;
   fitScore: number;
+  scoreBreakdown?: {
+    industryRelevance: number;
+    audienceFit: number;
+    activityEngagement: number;
+    seedSimilarity: number;
+  };
   fitReasons: string[];
   topics: string[];
   samplePost?: string;

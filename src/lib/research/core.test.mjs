@@ -103,8 +103,15 @@ test("fallback results are deterministic and visibly use demo identities", () =>
   const second = createFallbackResults(brief, 30);
 
   assert.deepEqual(first, second);
-  assert.ok(first.length > 0 && first.length <= 30);
+  assert.equal(first.length, 30);
+  assert.equal(new Set(first.map((result) => result.handle)).size, 30);
   assert.ok(first.every((result) => result.handle.startsWith("demo_")));
   assert.ok(first.every((result) => result.bio.startsWith("Demo profile")));
   assert.ok(first.every((result) => result.followers === undefined));
+  assert.ok(first.every((result) => result.fitReasons.length >= 3));
+  assert.ok(first.every((result) => result.scoreBreakdown));
+  assert.ok(first.every((result) => {
+    const scores = Object.values(result.scoreBreakdown);
+    return scores.every((score) => typeof score === "number" && score >= 0);
+  }));
 });

@@ -41,7 +41,7 @@ test("buildCsv emits the fixed 18-column export in contract order", () => {
     csv,
     [
       "Search timestamp,Industry,Sub-industry,Product or service,Target audience,Campaign goal,Rank,Handle,Display name,Profile URL,Estimated fit score,Topics,Followers,Estimated engagement,Why it fits,Relevant post URLs,Public contact,Data freshness",
-      '2026-12-05T10:30:00.000Z,Developer tools,,Developer tools,TypeScript teams,Product awareness,1,@ada,Ada Lovelace,https://x.com/ada,94,"TypeScript; Developer experience",1200,3.5,"Posts about TypeScript | Reaches engineering teams",https://x.com/ada/status/1,hello@example.com,',
+      "2026-12-05T10:30:00.000Z,Developer tools,,Developer tools,TypeScript teams,Product awareness,1,'@ada,Ada Lovelace,https://x.com/ada,94,TypeScript; Developer experience,1200,3.5,Posts about TypeScript | Reaches engineering teams,https://x.com/ada/status/1,hello@example.com,",
     ].join("\r\n"),
   );
 });
@@ -116,7 +116,7 @@ test("appendToGoogleSheet writes headers to an empty sheet and appends raw rows"
   const url = await appendToGoogleSheet(
     request,
     {
-      serviceAccountEmail: "service@example.iam.gserviceaccount.com",
+      serviceAccountEmail: "service@example.invalid",
       privateKey: privateKey.export({ type: "pkcs8", format: "pem" }).toString(),
       sheetId: "sheet-123",
     },
@@ -131,6 +131,6 @@ test("appendToGoogleSheet writes headers to an empty sheet and appends raw rows"
   const body = JSON.parse(String(calls[2].init?.body)) as { values: unknown[][] };
   assert.equal(body.values.length, 2);
   assert.equal(body.values[0].length, 18);
-  assert.equal(body.values[1][7], "@ada");
+  assert.equal(body.values[1][7], "'@ada");
 });
 
